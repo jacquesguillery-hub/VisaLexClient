@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VisaLex – Mon Espace</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0d1f3c;--navy-mid:#162c52;--navy-light:#1e3d6b;
+  --gold:#c9a84c;--gold-light:#e4c97e;
+  --cream:#f5f1ea;--cream-dark:#eae4d9;
+  --text:#1a1a2e;--text-light:#5a6177;
+  --white:#fff;
+  --green:#2e7d5e;--orange:#c17b2a;--red:#b04040;--blue:#2563a8;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);height:100vh;display:flex;overflow:hidden;}
+
+/* ── SIDEBAR ── */
+.sidebar{width:248px;height:100vh;background:var(--navy);display:flex;flex-direction:column;flex-shrink:0;position:relative;overflow:hidden;}
+.sidebar::before{content:'';position:absolute;top:-80px;right:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.12) 0%,transparent 70%);pointer-events:none;}
+.sidebar::after{content:'';position:absolute;bottom:-60px;left:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.06) 0%,transparent 70%);pointer-events:none;}
+.logo-block{padding:26px 26px 22px;border-bottom:1px solid rgba(255,255,255,.06);}
+.logo-title{font-family:'Playfair Display',serif;font-size:21px;color:var(--white);}
+.logo-title span{color:var(--gold);}
+.logo-sub{font-size:10px;color:rgba(255,255,255,.3);letter-spacing:.09em;text-transform:uppercase;margin-top:4px;}
+.client-banner{margin:14px 14px 0;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);border-radius:10px;padding:12px 14px;}
+.cb-label{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:rgba(255,255,255,.4);margin-bottom:4px;}
+.cb-name{font-size:14px;font-weight:500;color:var(--white);}
+.cb-ref{font-size:11px;color:var(--gold-light);margin-top:2px;}
+.nav{padding:14px 12px;flex:1;overflow-y:auto;}
+.nav-section{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.24);padding:0 10px;margin-bottom:6px;margin-top:16px;}
+.nav-item{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:8px;cursor:pointer;transition:all .16s;color:rgba(255,255,255,.52);font-size:13.5px;}
+.nav-item:hover{background:rgba(255,255,255,.06);color:var(--white);}
+.nav-item.active{background:rgba(201,168,76,.15);color:var(--gold-light);font-weight:500;}
+.nav-icon{width:17px;height:17px;opacity:.8;flex-shrink:0;}
+.badge{margin-left:auto;background:var(--gold);color:var(--navy);font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;}
+.badge.red{background:var(--red);color:var(--white);}
+.sidebar-footer{padding:16px 16px 22px;border-top:1px solid rgba(255,255,255,.06);}
+.user-card{display:flex;align-items:center;gap:10px;}
+.s-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#8B5E3C);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:13px;color:var(--white);}
+.user-name{font-size:13px;color:var(--white);font-weight:500;}
+.user-role{font-size:11px;color:rgba(255,255,255,.3);}
+.lang-switcher{display:flex;gap:6px;margin-top:12px;}
+.lang-btn-sm{background:rgba(255,255,255,.08);border:none;border-radius:5px;padding:4px 9px;font-size:11px;color:rgba(255,255,255,.5);cursor:pointer;transition:all .14s;}
+.lang-btn-sm.active,.lang-btn-sm:hover{background:rgba(201,168,76,.2);color:var(--gold-light);}
+
+/* ── MAIN ── */
+.main{flex:1;overflow-y:auto;padding:32px 36px;background:var(--cream);}
+.view{display:none;}
+.view.active{display:block;animation:fadeUp .3s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── SHARED ── */
+.ph{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:26px;}
+.pt{font-family:'Playfair Display',serif;font-size:25px;color:var(--navy);font-weight:600;}
+.ps{font-size:13px;color:var(--text-light);margin-top:3px;}
+.btn-p{background:var(--navy);color:var(--white);border:none;padding:10px 18px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:7px;transition:background .15s;white-space:nowrap;}
+.btn-p:hover{background:var(--navy-light);}
+.btn-s{background:var(--white);color:var(--navy);border:1.5px solid var(--cream-dark);padding:9px 15px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:7px;transition:all .15s;white-space:nowrap;}
+.btn-s:hover{border-color:var(--gold);color:var(--gold);}
+.card{background:var(--white);border-radius:14px;padding:22px;border:1px solid rgba(0,0,0,.05);}
+.ct{font-family:'Playfair Display',serif;font-size:15px;color:var(--navy);margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;}
+.cl-lnk{font-family:'DM Sans',sans-serif;font-size:12px;color:var(--gold);cursor:pointer;font-weight:500;}
+.sc{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:500;}
+.sc.complet{background:rgba(46,125,94,.1);color:var(--green);}
+.sc.en-cours{background:rgba(193,123,42,.1);color:var(--orange);}
+.sc.incomplet{background:rgba(176,64,64,.1);color:var(--red);}
+.sc.depose{background:rgba(37,99,168,.1);color:var(--blue);}
+.sd{width:6px;height:6px;border-radius:50%;background:currentColor;}
+
+/* ── ACCUEIL ── */
+.welcome-hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%);border-radius:16px;padding:32px 36px;color:var(--white);margin-bottom:22px;position:relative;overflow:hidden;}
+.wh-deco{position:absolute;right:-30px;top:-30px;width:160px;height:160px;border-radius:50%;background:rgba(201,168,76,.08);pointer-events:none;}
+.wh-deco2{position:absolute;right:40px;bottom:-50px;width:120px;height:120px;border-radius:50%;background:rgba(201,168,76,.05);pointer-events:none;}
+.wh-greeting{font-size:13px;color:rgba(255,255,255,.5);margin-bottom:6px;}
+.wh-name{font-family:'Playfair Display',serif;font-size:26px;font-weight:600;margin-bottom:4px;}
+.wh-sub{font-size:13px;color:rgba(255,255,255,.55);}
+.wh-ref{display:inline-flex;align-items:center;gap:7px;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.25);border-radius:8px;padding:7px 14px;margin-top:16px;font-size:12px;color:var(--gold-light);}
+.progress-hero{margin-top:20px;}
+.ph-label{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.55);margin-bottom:7px;}
+.ph-bar{height:7px;background:rgba(255,255,255,.12);border-radius:4px;overflow:hidden;}
+.ph-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));border-radius:4px;transition:width .6s ease;}
+
+.acc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px;}
+.acc-card{background:var(--white);border-radius:12px;padding:20px;border:1px solid rgba(0,0,0,.05);cursor:pointer;transition:all .17s;position:relative;overflow:hidden;}
+.acc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light));opacity:0;transition:opacity .2s;}
+.acc-card:hover{box-shadow:0 4px 18px rgba(13,31,60,.08);transform:translateY(-1px);}
+.acc-card:hover::before{opacity:1;}
+.acc-ico{font-size:22px;margin-bottom:10px;}
+.acc-title{font-size:13px;font-weight:500;color:var(--navy);}
+.acc-desc{font-size:12px;color:var(--text-light);margin-top:4px;line-height:1.45;}
+
+.acc-row{display:grid;grid-template-columns:1fr 300px;gap:18px;}
+
+/* notifications */
+.notif-item{display:flex;align-items:flex-start;gap:11px;padding:12px;border-radius:9px;margin-bottom:10px;border-left:3px solid;}
+.notif-item.urgent{background:rgba(176,64,64,.06);border-color:var(--red);}
+.notif-item.info{background:rgba(22,44,82,.06);border-color:var(--navy-mid);}
+.notif-item.ok{background:rgba(46,125,94,.06);border-color:var(--green);}
+.notif-ico{font-size:16px;flex-shrink:0;margin-top:1px;}
+.notif-title{font-size:12px;font-weight:600;color:var(--navy);}
+.notif-msg{font-size:12px;color:var(--text-light);margin-top:2px;line-height:1.4;}
+.notif-dt{font-size:11px;color:var(--text-light);margin-top:3px;}
+
+/* rdv mini */
+.rdv-mini{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--cream-dark);}
+.rdv-mini:last-child{border-bottom:none;}
+.rdv-date-block{width:42px;text-align:center;flex-shrink:0;}
+.rdv-day{font-family:'Playfair Display',serif;font-size:20px;color:var(--navy);font-weight:600;line-height:1;}
+.rdv-mon{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--text-light);}
+.rdv-sep{width:1px;height:36px;background:var(--cream-dark);}
+.rdv-info{flex:1;}
+.rdv-title{font-size:13px;font-weight:500;color:var(--navy);}
+.rdv-sub{font-size:12px;color:var(--text-light);margin-top:2px;}
+.rdv-chip{font-size:10px;background:rgba(37,99,168,.1);color:var(--blue);border-radius:5px;padding:2px 7px;margin-left:auto;white-space:nowrap;}
+
+/* ── MON DOSSIER ── */
+.dos-layout{display:grid;grid-template-columns:280px 1fr;gap:18px;}
+.dos-side{display:flex;flex-direction:column;gap:14px;}
+.dos-id{background:var(--white);border-radius:13px;border:1px solid rgba(0,0,0,.05);padding:22px;text-align:center;}
+.dos-av{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#8B5E3C);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:20px;color:var(--white);margin:0 auto 10px;}
+.dos-name{font-family:'Playfair Display',serif;font-size:16px;color:var(--navy);}
+.dos-nat{font-size:12px;color:var(--text-light);margin-top:2px;}
+.dos-ref{font-size:11px;color:var(--gold);margin-top:4px;font-weight:500;}
+.pct-ring{position:relative;width:80px;height:80px;margin:16px auto;}
+.pct-ring svg{transform:rotate(-90deg);}
+.pct-ring-val{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Playfair Display',serif;font-size:18px;font-weight:600;color:var(--navy);}
+.inf-rw{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--cream-dark);font-size:12px;}
+.inf-rw:last-child{border-bottom:none;}
+.inf-l{color:var(--text-light);font-size:11px;text-transform:uppercase;letter-spacing:.07em;}
+.inf-v{font-weight:500;color:var(--navy);text-align:right;}
+
+/* tl */
+.tl-i{display:flex;align-items:flex-start;gap:14px;padding-bottom:18px;position:relative;}
+.tl-i:last-child{padding-bottom:0;}
+.tl-line{position:absolute;left:17px;top:26px;bottom:0;width:2px;background:var(--cream-dark);border-radius:2px;}
+.tl-i:last-child .tl-line{display:none;}
+.tl-dot{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;position:relative;z-index:1;border:2px solid transparent;}
+.tl-dot.done{background:rgba(46,125,94,.12);border-color:rgba(46,125,94,.3);color:var(--green);}
+.tl-dot.current{background:rgba(201,168,76,.15);border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,168,76,.1);}
+.tl-dot.upcoming{background:var(--cream-dark);border-color:transparent;color:var(--text-light);}
+.tl-dot.blocked{background:rgba(176,64,64,.1);border-color:rgba(176,64,64,.3);}
+.tl-ct{flex:1;padding-top:6px;}
+.tl-la{font-size:13px;font-weight:500;}
+.tl-da{font-size:12px;color:var(--text-light);margin-top:2px;}
+.tl-note{font-size:12px;margin-top:5px;padding:8px 11px;border-radius:7px;line-height:1.45;}
+.tl-note.warn{background:rgba(176,64,64,.06);color:var(--red);border-left:2px solid var(--red);}
+.tl-note.ok{background:rgba(46,125,94,.06);color:var(--green);border-left:2px solid var(--green);}
+.tl-note.info{background:rgba(22,44,82,.05);color:var(--text-light);border-left:2px solid var(--cream-dark);}
+
+/* ── CHECKLIST ── */
+.check-layout{display:grid;grid-template-columns:1fr 280px;gap:18px;}
+.check-list{display:flex;flex-direction:column;gap:10px;}
+.check-item{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:11px;background:var(--white);border:1px solid rgba(0,0,0,.05);cursor:pointer;transition:all .15s;}
+.check-item:hover{border-color:rgba(201,168,76,.25);box-shadow:0 2px 12px rgba(13,31,60,.05);}
+.check-box{width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;border:2px solid;}
+.check-box.ok{background:rgba(46,125,94,.1);border-color:var(--green);color:var(--green);}
+.check-box.miss{background:rgba(176,64,64,.08);border-color:var(--red);color:var(--red);}
+.check-box.pend{background:rgba(193,123,42,.08);border-color:var(--orange);color:var(--orange);}
+.check-nm{font-size:13px;font-weight:500;color:var(--navy);flex:1;}
+.check-desc{font-size:12px;color:var(--text-light);margin-top:2px;}
+.check-action{font-size:12px;font-weight:500;white-space:nowrap;}
+.check-action.ok{color:var(--green);}
+.check-action.miss{color:var(--red);text-decoration:underline;cursor:pointer;}
+.check-action.pend{color:var(--orange);}
+.check-stat{display:flex;flex-direction:column;gap:14px;}
+.stat-ring{text-align:center;padding:22px;}
+.ring-label{font-size:12px;color:var(--text-light);margin-top:8px;}
+.guide-item{display:flex;gap:11px;padding:10px 0;border-bottom:1px solid var(--cream-dark);}
+.guide-item:last-child{border-bottom:none;}
+.guide-ico{font-size:18px;flex-shrink:0;}
+.guide-title{font-size:12px;font-weight:500;color:var(--navy);}
+.guide-desc{font-size:11px;color:var(--text-light);margin-top:2px;line-height:1.4;}
+
+/* ── RDV ── */
+.rdv-layout{display:grid;grid-template-columns:1fr 280px;gap:18px;}
+.rdv-list{display:flex;flex-direction:column;gap:12px;}
+.rdv-card{background:var(--white);border-radius:12px;border:1px solid rgba(0,0,0,.05);padding:18px 20px;display:flex;align-items:flex-start;gap:16px;transition:all .17s;cursor:pointer;}
+.rdv-card:hover{border-color:rgba(201,168,76,.3);box-shadow:0 3px 14px rgba(13,31,60,.06);}
+.rdv-date-box{background:var(--navy);border-radius:10px;padding:10px 14px;text-align:center;flex-shrink:0;min-width:56px;}
+.rdb-day{font-family:'Playfair Display',serif;font-size:22px;color:var(--white);font-weight:600;line-height:1;}
+.rdb-mon{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--gold-light);margin-top:2px;}
+.rdv-body{flex:1;}
+.rdv-h{font-size:14px;font-weight:500;color:var(--navy);}
+.rdv-type{display:inline-flex;align-items:center;gap:5px;font-size:11px;border-radius:5px;padding:3px 8px;margin-bottom:6px;}
+.rdv-type.pref{background:rgba(193,123,42,.1);color:var(--orange);}
+.rdv-type.cab{background:rgba(37,99,168,.1);color:var(--blue);}
+.rdv-type.tel{background:rgba(46,125,94,.1);color:var(--green);}
+.rdv-meta{font-size:12px;color:var(--text-light);margin-top:4px;display:flex;align-items:center;gap:12px;}
+.rdv-actions{display:flex;gap:8px;margin-top:10px;}
+.rdv-btn{border:1.5px solid var(--cream-dark);background:var(--white);border-radius:7px;padding:6px 13px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;color:var(--navy);cursor:pointer;}
+.rdv-btn:hover{border-color:var(--gold);color:var(--gold);}
+
+/* ── MESSAGES ── */
+.msg-layout{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--white);border-radius:14px;border:1px solid rgba(0,0,0,.05);overflow:hidden;height:calc(100vh - 160px);}
+.msg-list{border-right:1px solid var(--cream-dark);overflow-y:auto;}
+.msg-list-header{padding:18px 20px;border-bottom:1px solid var(--cream-dark);display:flex;align-items:center;justify-content:space-between;}
+.msg-list-title{font-family:'Playfair Display',serif;font-size:15px;color:var(--navy);}
+.msg-thread{padding:14px 18px;border-bottom:1px solid var(--cream-dark);cursor:pointer;transition:background .14s;}
+.msg-thread:hover,.msg-thread.active{background:var(--cream);}
+.mt-from{font-size:13px;font-weight:500;color:var(--navy);display:flex;align-items:center;gap:8px;}
+.mt-av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--navy));display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--white);font-weight:700;flex-shrink:0;}
+.mt-preview{font-size:12px;color:var(--text-light);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mt-date{font-size:11px;color:var(--text-light);margin-left:auto;white-space:nowrap;}
+.mt-unread{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0;}
+.msg-conv{display:flex;flex-direction:column;overflow:hidden;}
+.msg-conv-header{padding:16px 20px;border-bottom:1px solid var(--cream-dark);}
+.msg-conv-title{font-size:14px;font-weight:500;color:var(--navy);}
+.msg-conv-sub{font-size:12px;color:var(--text-light);margin-top:2px;}
+.msg-bubbles{flex:1;overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:14px;}
+.mb{display:flex;align-items:flex-start;gap:9px;max-width:85%;}
+.mb.me{align-self:flex-end;flex-direction:row-reverse;}
+.mb-av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;}
+.mb-av.cab{background:linear-gradient(135deg,var(--gold),var(--navy));}
+.mb-av.me{background:linear-gradient(135deg,var(--gold),#8B5E3C);}
+.mb-b{padding:11px 14px;border-radius:11px;font-size:13px;line-height:1.5;}
+.mb.cab .mb-b{background:var(--cream);color:var(--text);border-bottom-left-radius:3px;}
+.mb.me .mb-b{background:var(--navy);color:var(--white);border-bottom-right-radius:3px;}
+.mb-time{font-size:10px;color:var(--text-light);margin-top:3px;}
+.mb.me .mb-time{text-align:right;}
+.msg-input-area{padding:14px 18px;border-top:1px solid var(--cream-dark);display:flex;align-items:center;gap:9px;}
+.msg-inp{flex:1;border:1.5px solid var(--cream-dark);border-radius:9px;padding:10px 14px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);outline:none;background:var(--cream);}
+.msg-inp:focus{border-color:var(--gold);}
+.msg-send{width:36px;height:36px;background:var(--navy);border:none;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .14s;flex-shrink:0;}
+.msg-send:hover{background:var(--navy-light);}
+
+/* ── AIDE / FAQ ── */
+.faq-layout{display:grid;grid-template-columns:1fr 280px;gap:18px;}
+.faq-list{display:flex;flex-direction:column;gap:10px;}
+.faq-item{background:var(--white);border-radius:11px;border:1px solid rgba(0,0,0,.05);overflow:hidden;}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;cursor:pointer;font-size:13px;font-weight:500;color:var(--navy);transition:background .14s;}
+.faq-q:hover{background:var(--cream);}
+.faq-chevron{font-size:12px;color:var(--text-light);transition:transform .2s;}
+.faq-a{padding:0 18px 14px;font-size:13px;color:var(--text-light);line-height:1.6;display:none;border-top:1px solid var(--cream-dark);padding-top:12px;}
+.faq-item.open .faq-a{display:block;}
+.faq-item.open .faq-chevron{transform:rotate(180deg);}
+.faq-side{display:flex;flex-direction:column;gap:14px;}
+.contact-card{background:var(--white);border-radius:12px;border:1px solid rgba(0,0,0,.05);padding:20px;}
+.contact-av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--navy));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:16px;color:var(--white);margin-bottom:10px;}
+.contact-name{font-size:13px;font-weight:500;color:var(--navy);}
+.contact-role{font-size:12px;color:var(--text-light);margin-top:2px;}
+
+/* ── TRADUCTION ── */
+.tr-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+.tr-box{background:var(--white);border-radius:13px;border:1px solid rgba(0,0,0,.05);padding:20px;display:flex;flex-direction:column;gap:11px;}
+.tr-lang-row{display:flex;align-items:center;gap:8px;}
+.tr-lb{background:var(--cream);border-radius:7px;padding:5px 11px;font-size:12px;font-weight:500;color:var(--navy);cursor:pointer;border:1.5px solid var(--cream-dark);}
+.tr-lb.active{border-color:var(--gold);background:rgba(201,168,76,.07);}
+.tr-ta{width:100%;min-height:130px;border:1.5px solid var(--cream-dark);border-radius:9px;padding:13px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);resize:vertical;outline:none;background:var(--cream);line-height:1.55;}
+.tr-ta:focus{border-color:var(--gold);}
+.tr-ta[readonly]{background:var(--white);}
+.tr-guides{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.tr-guide-card{background:var(--white);border-radius:11px;border:1px solid rgba(0,0,0,.05);padding:16px;cursor:pointer;transition:all .15s;}
+.tr-guide-card:hover{border-color:rgba(201,168,76,.3);box-shadow:0 2px 12px rgba(13,31,60,.06);}
+.tr-guide-ico{font-size:22px;margin-bottom:8px;}
+.tr-guide-title{font-size:12px;font-weight:500;color:var(--navy);}
+.tr-guide-desc{font-size:11px;color:var(--text-light);margin-top:3px;line-height:1.4;}
+
+/* ── CHAT IA ── */
+.chat-wrap{display:grid;grid-template-columns:220px 1fr;gap:18px;height:calc(100vh - 150px);}
+.chat-hist-panel{background:var(--white);border-radius:13px;border:1px solid rgba(0,0,0,.05);display:flex;flex-direction:column;overflow:hidden;}
+.chp-header{padding:16px 18px;border-bottom:1px solid var(--cream-dark);}
+.chp-title{font-family:'Playfair Display',serif;font-size:14px;color:var(--navy);}
+.chp-new{width:100%;margin-top:10px;background:var(--cream);border:1.5px dashed var(--cream-dark);border-radius:8px;padding:8px;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--text-light);cursor:pointer;transition:all .14s;}
+.chp-new:hover{border-color:var(--gold);color:var(--gold);}
+.chp-list{flex:1;overflow-y:auto;padding:10px;}
+.chi{padding:9px 11px;border-radius:8px;cursor:pointer;transition:background .13s;margin-bottom:4px;}
+.chi:hover,.chi.active{background:var(--cream);}
+.chi-title{font-size:12px;font-weight:500;color:var(--navy);}
+.chi-date{font-size:11px;color:var(--text-light);margin-top:2px;}
+.chat-main-panel{background:var(--white);border-radius:13px;border:1px solid rgba(0,0,0,.05);display:flex;flex-direction:column;overflow:hidden;}
+.cmp-header{padding:16px 22px;border-bottom:1px solid var(--cream-dark);display:flex;align-items:center;gap:12px;}
+.cmp-icon{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--navy));display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.cmp-title{font-size:14px;font-weight:500;color:var(--navy);}
+.cmp-sub{font-size:11px;color:var(--text-light);margin-top:1px;}
+.cmp-disclaimer{margin-left:auto;background:rgba(193,123,42,.08);border:1px solid rgba(193,123,42,.15);border-radius:6px;padding:4px 10px;font-size:11px;color:var(--orange);}
+.cmp-messages{flex:1;overflow-y:auto;padding:20px 22px;display:flex;flex-direction:column;gap:16px;}
+.cmsg{display:flex;align-items:flex-start;gap:10px;max-width:84%;}
+.cmsg.me{align-self:flex-end;flex-direction:row-reverse;}
+.cmsg-av{width:30px;height:30px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--white);}
+.cmsg-av.ai{background:linear-gradient(135deg,var(--gold),var(--navy));}
+.cmsg-av.me{background:linear-gradient(135deg,var(--gold),#8B5E3C);}
+.cmsg-b{padding:12px 15px;border-radius:12px;font-size:13px;line-height:1.6;}
+.cmsg.ai .cmsg-b{background:var(--cream);color:var(--text);border-bottom-left-radius:3px;}
+.cmsg.me .cmsg-b{background:var(--navy);color:var(--white);border-bottom-right-radius:3px;}
+.cmsg-time{font-size:10px;color:var(--text-light);margin-top:4px;}
+.cmsg.me .cmsg-time{text-align:right;}
+.cmp-typing{display:none;align-items:center;gap:10px;padding:0 22px 10px;}
+.cmp-typing.show{display:flex;}
+.typing-dots{display:flex;gap:4px;}
+.typing-dots span{width:7px;height:7px;border-radius:50%;background:var(--text-light);animation:dot-bounce .9s infinite;}
+.typing-dots span:nth-child(2){animation-delay:.15s;}
+.typing-dots span:nth-child(3){animation-delay:.3s;}
+@keyframes dot-bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}
+.cmp-sugs{padding:0 22px 12px;display:flex;gap:8px;flex-wrap:wrap;}
+.csug{background:var(--cream);border:1.5px solid var(--cream-dark);border-radius:20px;padding:6px 13px;font-size:12px;color:var(--text-light);cursor:pointer;transition:all .14s;white-space:nowrap;}
+.csug:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,.05);}
+.cmp-input-row{padding:14px 18px;border-top:1px solid var(--cream-dark);display:flex;align-items:center;gap:9px;}
+.cmp-inp{flex:1;border:1.5px solid var(--cream-dark);border-radius:10px;padding:10px 14px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);outline:none;background:var(--cream);}
+.cmp-inp:focus{border-color:var(--gold);}
+.cmp-send{width:38px;height:38px;background:var(--navy);border:none;border-radius:9px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .14s;flex-shrink:0;}
+.cmp-send:hover{background:var(--navy-light);}
+
+/* scrollbar */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--cream-dark);border-radius:3px;}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ SIDEBAR ═══════════ -->
+<aside class="sidebar">
+  <div class="logo-block">
+    <div class="logo-title">Visa<span>Lex</span></div>
+    <div class="logo-sub">Mon espace personnel</div>
+  </div>
+
+  <div class="client-banner">
+    <div class="cb-label">Mon dossier</div>
+    <div class="cb-name">Amara Mbaye</div>
+    <div class="cb-ref">📁 Réf. VPF-2025-001 · 95 % complet</div>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-section">Navigation</div>
+    <div class="nav-item active" id="nav-accueil" onclick="sv('accueil')">
+      <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+      Accueil
+    </div>
+    <div class="nav-item" id="nav-dossier" onclick="sv('dossier')">
+      <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+      Mon dossier
+    </div>
+    <div class="nav-item" id="nav-checklist" onclick="sv('checklist')">
+      <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="9,11 12,14 22,4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      Mes documents
+      <span class="badge red">1</span>
+    </div>
+    <div class="nav-item" id="nav-rdv" onclick="sv('rdv')">
+      <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Mes rendez-vous
+    </div>
+    <div class="nav-item" id="nav-messages" onclick="sv('messages')">
+      <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      Mes messages
+      <span class="badge">2</span>
+    </div>
+    <div class="nav-section">Outils</div>
+    <div class="nav-item" id="nav-traduction" onclick="sv('traduction')">
+      <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+      Traduction
+    </div>
+    <div class="nav-item" id="nav-aide" onclick="sv('aide')">
+      <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Aide & FAQ
+    </div>
+    <div class="nav-section">Assistance</div>
+    <div class="nav-item" id="nav-chat" onclick="sv('chat')">
+      <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><line x1="9" y1="10" x2="15" y2="10"/><line x1="9" y1="14" x2="13" y2="14"/></svg>
+      Assistant juridique IA
+      <span style="margin-left:auto;background:linear-gradient(90deg,var(--gold),var(--gold-light));color:var(--navy);font-size:9px;font-weight:700;padding:2px 6px;border-radius:8px;">IA</span>
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="s-av">AM</div>
+      <div>
+        <div class="user-name">Amara Mbaye</div>
+        <div class="user-role">Demandeur – VPF</div>
+      </div>
+    </div>
+    <div class="lang-switcher">
+      <button class="lang-btn-sm active">FR</button>
+      <button class="lang-btn-sm">EN</button>
+      <button class="lang-btn-sm">AR</button>
+      <button class="lang-btn-sm">WO</button>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<main class="main">
+
+<!-- ══ ACCUEIL ══ -->
+<div class="view active" id="view-accueil">
+  <div class="welcome-hero">
+    <div class="wh-deco"></div><div class="wh-deco2"></div>
+    <div class="wh-greeting">Mercredi 9 avril 2025 · Bonjour,</div>
+    <div class="wh-name">Amara Mbaye</div>
+    <div class="wh-sub">Votre dossier est en bonne voie. Voici un résumé de votre situation.</div>
+    <div class="wh-ref">📁 Réf. VPF-2025-001 &nbsp;·&nbsp; Vie privée et familiale &nbsp;·&nbsp; Avocat : Maître GUILLERY</div>
+    <div class="progress-hero">
+      <div class="ph-label"><span>Complétude du dossier</span><span style="color:var(--gold-light);font-weight:500">95 %</span></div>
+      <div class="ph-bar"><div class="ph-fill" style="width:95%"></div></div>
+    </div>
+  </div>
+
+  <div class="acc-grid">
+    <div class="acc-card" onclick="sv('dossier')">
+      <div class="acc-ico">📋</div>
+      <div class="acc-title">Mon dossier</div>
+      <div class="acc-desc">Suivez l'avancement de votre demande étape par étape.</div>
+    </div>
+    <div class="acc-card" onclick="sv('checklist')">
+      <div class="acc-ico">📎</div>
+      <div class="acc-title">Mes documents <span style="background:rgba(176,64,64,.1);color:var(--red);border-radius:5px;padding:2px 7px;font-size:11px;margin-left:4px">1 manquant</span></div>
+      <div class="acc-desc">Vérifiez quelles pièces ont été transmises et lesquelles sont encore attendues.</div>
+    </div>
+    <div class="acc-card" onclick="sv('rdv')">
+      <div class="acc-ico">🗓️</div>
+      <div class="acc-title">Mes rendez-vous</div>
+      <div class="acc-desc">Prochain RDV : <strong>12 avril 2025</strong> – Préfecture de Paris.</div>
+    </div>
+    <div class="acc-card" onclick="sv('messages')">
+      <div class="acc-ico">💬</div>
+      <div class="acc-title">Messages <span style="background:rgba(201,168,76,.15);color:var(--gold);border-radius:5px;padding:2px 7px;font-size:11px;margin-left:4px">2 non lus</span></div>
+      <div class="acc-desc">Échangez directement avec Maître GUILLERY et son équipe.</div>
+    </div>
+    <div class="acc-card" onclick="sv('traduction')">
+      <div class="acc-ico">🌐</div>
+      <div class="acc-title">Traduction</div>
+      <div class="acc-desc">Faites traduire vos courriers administratifs en quelques secondes.</div>
+    </div>
+    <div class="acc-card" onclick="sv('aide')">
+      <div class="acc-ico">❓</div>
+      <div class="acc-title">Aide & FAQ</div>
+      <div class="acc-desc">Retrouvez les réponses aux questions les plus fréquentes.</div>
+    </div>
+  </div>
+
+  <div class="acc-row">
+    <div class="card">
+      <div class="ct">Notifications récentes</div>
+      <div class="notif-item urgent"><div class="notif-ico">📎</div><div><div class="notif-title">Document manquant</div><div class="notif-msg">Le certificat de résidence doit être fourni en version traduite et apostillée avant votre rendez-vous du 12 avril.</div><div class="notif-dt">Aujourd'hui</div></div></div>
+      <div class="notif-item info"><div class="notif-ico">💬</div><div><div class="notif-title">Message de Maître GUILLERY</div><div class="notif-msg">« Votre dossier est presque prêt. Merci de transmettre la dernière pièce manquante. »</div><div class="notif-dt">Hier, 16h42</div></div></div>
+      <div class="notif-item ok"><div class="notif-ico">✅</div><div><div class="notif-title">Récépissé reçu</div><div class="notif-msg">L'accusé de réception de la préfecture de Paris a bien été enregistré dans votre dossier.</div><div class="notif-dt">2 avr. 2025</div></div></div>
+    </div>
+    <div class="card">
+      <div class="ct">Prochains rendez-vous</div>
+      <div class="rdv-mini">
+        <div class="rdv-date-block"><div class="rdv-day">12</div><div class="rdv-mon">Avr.</div></div>
+        <div class="rdv-sep"></div>
+        <div class="rdv-info"><div class="rdv-title">Préfecture de Paris</div><div class="rdv-sub">9h30 · Remise du dossier complet</div></div>
+        <div class="rdv-chip">📍 Sur place</div>
+      </div>
+      <div class="rdv-mini">
+        <div class="rdv-date-block"><div class="rdv-day">28</div><div class="rdv-mon">Mai</div></div>
+        <div class="rdv-sep"></div>
+        <div class="rdv-info"><div class="rdv-title">Remise du titre de séjour</div><div class="rdv-sub">Estimé · À confirmer</div></div>
+        <div class="rdv-chip" style="background:rgba(46,125,94,.1);color:var(--green)">🔔 Estimé</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MON DOSSIER ══ -->
+<div class="view" id="view-dossier">
+  <div class="ph">
+    <div><div class="pt">Mon dossier</div><div class="ps">Titre de séjour · Vie privée et familiale · Réf. VPF-2025-001</div></div>
+    <span class="sc en-cours"><span class="sd"></span>Instruction en cours</span>
+  </div>
+  <div class="dos-layout">
+    <div class="dos-side">
+      <div class="dos-id">
+        <div class="dos-av">AM</div>
+        <div class="dos-name">Amara Mbaye</div>
+        <div class="dos-nat">🇸🇳 Sénégal</div>
+        <div class="dos-ref">VPF-2025-001</div>
+        <div class="pct-ring">
+          <svg width="80" height="80" viewBox="0 0 80 80">
+            <circle cx="40" cy="40" r="32" fill="none" stroke="#ede8df" stroke-width="7"/>
+            <circle cx="40" cy="40" r="32" fill="none" stroke="url(#gr)" stroke-width="7" stroke-dasharray="201" stroke-dashoffset="10" stroke-linecap="round"/>
+            <defs><linearGradient id="gr" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#c9a84c"/><stop offset="100%" stop-color="#e4c97e"/></linearGradient></defs>
+          </svg>
+          <div class="pct-ring-val">95%</div>
+        </div>
+        <div style="font-size:12px;color:var(--text-light)">Complétude du dossier</div>
+      </div>
+      <div class="card">
+        <div class="ct" style="margin-bottom:10px">Informations</div>
+        <div class="inf-rw"><div class="inf-l">Type</div><div class="inf-v">Vie privée et familiale</div></div>
+        <div class="inf-rw"><div class="inf-l">Préfecture</div><div class="inf-v">Paris (75)</div></div>
+        <div class="inf-rw"><div class="inf-l">Dépôt</div><div class="inf-v">28 mars 2025</div></div>
+        <div class="inf-rw"><div class="inf-l">Récépissé</div><div class="inf-v">2 avr. 2025</div></div>
+        <div class="inf-rw"><div class="inf-l">Délai estimé</div><div class="inf-v">~4 mois</div></div>
+        <div class="inf-rw"><div class="inf-l">Avocat</div><div class="inf-v">M<sup>e</sup> GUILLERY</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ct">Chronologie de ma demande</div>
+      <div class="tl-i">
+        <div class="tl-line"></div>
+        <div class="tl-dot done">✓</div>
+        <div class="tl-ct">
+          <div class="tl-la" style="color:var(--green)">Constitution du dossier</div>
+          <div class="tl-da">15 mars 2025</div>
+          <div class="tl-note ok">Toutes vos pièces ont été rassemblées avec Maître GUILLERY lors de votre rendez-vous au cabinet.</div>
+        </div>
+      </div>
+      <div class="tl-i">
+        <div class="tl-line"></div>
+        <div class="tl-dot done">✓</div>
+        <div class="tl-ct">
+          <div class="tl-la" style="color:var(--green)">Vérification de complétude</div>
+          <div class="tl-da">22 mars 2025</div>
+          <div class="tl-note ok">Dossier vérifié et validé par le cabinet — toutes les pièces obligatoires étaient présentes.</div>
+        </div>
+      </div>
+      <div class="tl-i">
+        <div class="tl-line"></div>
+        <div class="tl-dot done">✓</div>
+        <div class="tl-ct">
+          <div class="tl-la" style="color:var(--green)">Dépôt en préfecture</div>
+          <div class="tl-da">28 mars 2025</div>
+          <div class="tl-note ok">Dossier déposé physiquement à la Préfecture de Paris – Guichet B, niveau 2.</div>
+        </div>
+      </div>
+      <div class="tl-i">
+        <div class="tl-line"></div>
+        <div class="tl-dot done">✓</div>
+        <div class="tl-ct">
+          <div class="tl-la" style="color:var(--green)">Accusé de réception</div>
+          <div class="tl-da">2 avril 2025</div>
+          <div class="tl-note ok">Un récépissé de 3 mois vous a été remis. Il vous autorise à séjourner en France pendant l'instruction.</div>
+        </div>
+      </div>
+      <div class="tl-i">
+        <div class="tl-line"></div>
+        <div class="tl-dot current">◉</div>
+        <div class="tl-ct">
+          <div class="tl-la" style="color:var(--gold)">⏳ Instruction du dossier — en cours</div>
+          <div class="tl-da">Depuis le 2 avril · Délai légal : 4 mois</div>
+          <div class="tl-note info">La préfecture examine votre dossier. Ce processus peut durer jusqu'à 4 mois. Vous serez convoqué si des pièces complémentaires sont nécessaires.</div>
+        </div>
+      </div>
+      <div class="tl-i">
+        <div class="tl-line"></div>
+        <div class="tl-dot upcoming">◌</div>
+        <div class="tl-ct">
+          <div class="tl-la" style="color:var(--text-light)">Convocation pour remise du titre</div>
+          <div class="tl-da">Estimé mi-mai 2025</div>
+          <div class="tl-note info">Vous recevrez un courrier de la préfecture vous invitant à venir retirer votre titre de séjour.</div>
+        </div>
+      </div>
+      <div class="tl-i">
+        <div class="tl-dot upcoming">◌</div>
+        <div class="tl-ct">
+          <div class="tl-la" style="color:var(--text-light)">Remise du titre de séjour</div>
+          <div class="tl-da">Estimé fin mai 2025</div>
+          <div class="tl-note info">Carte pluriannuelle – durée 4 ans. Vous devrez vous présenter en personne avec votre récépissé et une pièce d'identité.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MES DOCUMENTS ══ -->
+<div class="view" id="view-checklist">
+  <div class="ph">
+    <div><div class="pt">Mes documents</div><div class="ps">Liste des pièces justificatives de votre dossier</div></div>
+    <button class="btn-p"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Ajouter un document</button>
+  </div>
+  <div class="check-layout">
+    <div>
+      <div style="background:rgba(46,125,94,.07);border-radius:10px;padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;gap:10px;border:1px solid rgba(46,125,94,.15)">
+        <span style="font-size:20px">📊</span>
+        <div><div style="font-size:13px;font-weight:500;color:var(--green)">4 pièces transmises sur 5 requises</div><div style="font-size:12px;color:var(--text-light);margin-top:2px">1 document manquant — à transmettre avant le 12 avril 2025</div></div>
+      </div>
+      <div class="check-list">
+        <div class="check-item">
+          <div class="check-box ok">✓</div>
+          <div style="flex:1">
+            <div class="check-nm">Passeport en cours de validité</div>
+            <div class="check-desc">Pages d'identité + visa en cours · Déposé le 20 mars 2025</div>
+          </div>
+          <div class="check-action ok">✓ Validé</div>
+        </div>
+        <div class="check-item">
+          <div class="check-box ok">✓</div>
+          <div style="flex:1">
+            <div class="check-nm">Acte de mariage (apostillé)</div>
+            <div class="check-desc">Traduit en français par traducteur assermenté · Déposé le 22 mars 2025</div>
+          </div>
+          <div class="check-action ok">✓ Validé</div>
+        </div>
+        <div class="check-item">
+          <div class="check-box ok">✓</div>
+          <div style="flex:1">
+            <div class="check-nm">Justificatif de domicile</div>
+            <div class="check-desc">Quittance de loyer – mars 2025 · Déposé le 22 mars 2025</div>
+          </div>
+          <div class="check-action ok">✓ Validé</div>
+        </div>
+        <div class="check-item">
+          <div class="check-box ok">✓</div>
+          <div style="flex:1">
+            <div class="check-nm">Bulletins de salaire (3 derniers mois)</div>
+            <div class="check-desc">Janvier, février, mars 2025 · Déposés le 22 mars 2025</div>
+          </div>
+          <div class="check-action ok">✓ Validé</div>
+        </div>
+        <div class="check-item" style="border:1.5px solid rgba(176,64,64,.2);background:rgba(176,64,64,.02)">
+          <div class="check-box miss">!</div>
+          <div style="flex:1">
+            <div class="check-nm">Certificat de résidence officiel</div>
+            <div class="check-desc" style="color:var(--red)">⚠ Document manquant — traduction assermentée requise. À remettre avant le 12 avril 2025.</div>
+          </div>
+          <div class="check-action miss">Transmettre →</div>
+        </div>
+      </div>
+    </div>
+    <div class="check-stat">
+      <div class="card stat-ring">
+        <svg width="100" height="100" viewBox="0 0 100 100" style="display:block;margin:0 auto">
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#ede8df" stroke-width="9"/>
+          <circle cx="50" cy="50" r="40" fill="none" stroke="url(#gr2)" stroke-width="9" stroke-dasharray="251" stroke-dashoffset="12" stroke-linecap="round" transform="rotate(-90 50 50)"/>
+          <defs><linearGradient id="gr2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#c9a84c"/><stop offset="100%" stop-color="#e4c97e"/></linearGradient></defs>
+        </svg>
+        <div style="font-family:'Playfair Display',serif;font-size:26px;color:var(--navy);font-weight:600;margin-top:8px">4 / 5</div>
+        <div class="ring-label">pièces transmises</div>
+      </div>
+      <div class="card">
+        <div class="ct">Comment transmettre un document ?</div>
+        <div class="guide-item"><div class="guide-ico">📱</div><div><div class="guide-title">Depuis votre téléphone</div><div class="guide-desc">Photographiez le document en bonne lumière, bien cadré, lisible</div></div></div>
+        <div class="guide-item"><div class="guide-ico">📧</div><div><div class="guide-title">Par e-mail</div><div class="guide-desc">Envoyez à contact@guillery-avocat.fr avec votre référence dossier</div></div></div>
+        <div class="guide-item"><div class="guide-ico">🏢</div><div><div class="guide-title">En cabinet</div><div class="guide-desc">Déposez l'original lors de votre prochain rendez-vous au cabinet</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MES RENDEZ-VOUS ══ -->
+<div class="view" id="view-rdv">
+  <div class="ph">
+    <div><div class="pt">Mes rendez-vous</div><div class="ps">Calendrier de votre procédure</div></div>
+    <button class="btn-s"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Demander un RDV</button>
+  </div>
+  <div class="rdv-layout">
+    <div class="rdv-list">
+      <div style="font-size:12px;font-weight:500;color:var(--text-light);text-transform:uppercase;letter-spacing:.09em;margin-bottom:4px">À venir</div>
+      <div class="rdv-card">
+        <div class="rdv-date-box"><div class="rdb-day">12</div><div class="rdb-mon">Avr.</div></div>
+        <div class="rdv-body">
+          <div style="margin-bottom:6px"><span class="rdv-type pref">🏛️ Préfecture</span></div>
+          <div class="rdv-h">Remise du dossier complet – Préfecture de Paris</div>
+          <div class="rdv-meta">
+            <span>🕘 9h30</span>
+            <span>📍 75 Rue de la Faisanderie, Paris 16e – Guichet B, niveau 2</span>
+          </div>
+          <div style="font-size:12px;color:var(--red);margin-top:6px;font-style:italic">⚠ Pensez à apporter votre certificat de résidence traduit</div>
+          <div class="rdv-actions">
+            <button class="rdv-btn">📅 Ajouter au calendrier</button>
+            <button class="rdv-btn">🗺️ Itinéraire</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rdv-card" style="opacity:.7">
+        <div class="rdv-date-box" style="background:var(--cream-dark)"><div class="rdb-day" style="color:var(--navy)">~</div><div class="rdb-mon" style="color:var(--text-light)">Mai</div></div>
+        <div class="rdv-body">
+          <div style="margin-bottom:6px"><span class="rdv-type pref">🏛️ Préfecture</span></div>
+          <div class="rdv-h">Convocation – Remise du titre de séjour (estimé)</div>
+          <div class="rdv-meta"><span>📅 Date à confirmer par la préfecture</span></div>
+          <div style="font-size:12px;color:var(--text-light);margin-top:5px">Vous recevrez une convocation par courrier ou SMS. Apporter récépissé + pièce d'identité.</div>
+        </div>
+      </div>
+
+      <div style="font-size:12px;font-weight:500;color:var(--text-light);text-transform:uppercase;letter-spacing:.09em;margin:14px 0 4px">Passés</div>
+      <div class="rdv-card" style="opacity:.7">
+        <div class="rdv-date-box" style="background:rgba(46,125,94,.8)"><div class="rdb-day">28</div><div class="rdb-mon">Mars</div></div>
+        <div class="rdv-body">
+          <div style="margin-bottom:6px"><span class="rdv-type pref">🏛️ Préfecture</span></div>
+          <div class="rdv-h">Dépôt du dossier – Préfecture de Paris</div>
+          <div class="rdv-meta"><span>✓ Effectué</span><span>📍 Guichet B</span></div>
+        </div>
+      </div>
+      <div class="rdv-card" style="opacity:.7">
+        <div class="rdv-date-box" style="background:rgba(46,125,94,.8)"><div class="rdb-day">15</div><div class="rdb-mon">Mars</div></div>
+        <div class="rdv-body">
+          <div style="margin-bottom:6px"><span class="rdv-type cab">🏢 Cabinet</span></div>
+          <div class="rdv-h">Consultation – Constitution du dossier</div>
+          <div class="rdv-meta"><span>✓ Effectué</span><span>📍 Cabinet Maître GUILLERY</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card">
+        <div class="ct">Préparer votre rendez-vous</div>
+        <div style="font-size:13px;color:var(--text-light);margin-bottom:14px;line-height:1.5">Pour votre RDV du <strong style="color:var(--navy)">12 avril</strong> en préfecture, pensez à apporter :</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;align-items:center;gap:9px;font-size:13px"><span style="color:var(--green)">✓</span><span>Récépissé de dépôt (original)</span></div>
+          <div style="display:flex;align-items:center;gap:9px;font-size:13px"><span style="color:var(--green)">✓</span><span>Passeport en cours de validité</span></div>
+          <div style="display:flex;align-items:center;gap:9px;font-size:13px"><span style="color:var(--red)">!</span><span style="color:var(--red)">Certificat de résidence traduit</span></div>
+          <div style="display:flex;align-items:center;gap:9px;font-size:13px"><span style="color:var(--green)">✓</span><span>Timbre fiscal (acheté en ligne ou tabac)</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ct">Votre avocat</div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+          <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--navy));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:16px;color:var(--white)">MG</div>
+          <div>
+            <div style="font-size:13px;font-weight:500;color:var(--navy)">Maître GUILLERY</div>
+            <div style="font-size:12px;color:var(--text-light)">Avocat – Droit des étrangers</div>
+          </div>
+        </div>
+        <button class="btn-p" style="width:100%;justify-content:center;font-size:13px" onclick="sv('messages')">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          Envoyer un message
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MESSAGES ══ -->
+<div class="view" id="view-messages">
+  <div class="ph" style="margin-bottom:18px">
+    <div><div class="pt">Mes messages</div><div class="ps">Échanges avec le cabinet de Maître GUILLERY</div></div>
+  </div>
+  <div class="msg-layout">
+    <div class="msg-list">
+      <div class="msg-list-header">
+        <div class="msg-list-title">Conversations</div>
+        <button class="btn-p" style="padding:7px 13px;font-size:12px">+ Nouveau</button>
+      </div>
+      <div class="msg-thread active">
+        <div class="mt-from">
+          <div class="mt-av">MG</div>
+          <span>Maître GUILLERY</span>
+          <span class="mt-unread"></span>
+          <span class="mt-date">Hier</span>
+        </div>
+        <div class="mt-preview">Votre dossier est presque prêt. Merci de transmettre la dernière pièce…</div>
+      </div>
+      <div class="msg-thread">
+        <div class="mt-from">
+          <div class="mt-av" style="background:var(--navy-mid)">VL</div>
+          <span>VisaLex Infos</span>
+          <span class="mt-unread"></span>
+          <span class="mt-date">8 avr.</span>
+        </div>
+        <div class="mt-preview">Rappel : votre prochain rendez-vous est le 12 avril à 9h30 à la…</div>
+      </div>
+      <div class="msg-thread">
+        <div class="mt-from">
+          <div class="mt-av">MG</div>
+          <span>Maître GUILLERY</span>
+          <span class="mt-date">5 avr.</span>
+        </div>
+        <div class="mt-preview">Bonjour, je confirme que votre dossier a bien été déposé le 28…</div>
+      </div>
+    </div>
+    <div class="msg-conv">
+      <div class="msg-conv-header">
+        <div class="msg-conv-title">Maître GUILLERY</div>
+        <div class="msg-conv-sub">Cabinet – Droit des étrangers · Dernière activité hier à 16h42</div>
+      </div>
+      <div class="msg-bubbles" id="msg-bubbles">
+        <div class="mb cab">
+          <div class="mb-av cab">MG</div>
+          <div>
+            <div class="mb-b">Bonjour Monsieur Mbaye, je vous confirme que votre dossier a bien été déposé en préfecture le 28 mars. Vous recevrez votre récépissé sous 48h.</div>
+            <div class="mb-time">5 avr. · 10h14</div>
+          </div>
+        </div>
+        <div class="mb me">
+          <div class="mb-av me">AM</div>
+          <div>
+            <div class="mb-b">Merci beaucoup Maître, je l'ai bien reçu. Tout s'est bien passé.</div>
+            <div class="mb-time">5 avr. · 11h02</div>
+          </div>
+        </div>
+        <div class="mb cab">
+          <div class="mb-av cab">MG</div>
+          <div>
+            <div class="mb-b">Votre dossier est presque prêt. Il nous manque encore le certificat de résidence en version traduite et apostillée. Merci de me le transmettre avant votre RDV du 12 avril.</div>
+            <div class="mb-time">Hier · 16h42</div>
+          </div>
+        </div>
+      </div>
+      <div class="msg-input-area">
+        <input class="msg-inp" id="msg-inp" type="text" placeholder="Répondre à Maître GUILLERY…" onkeydown="if(event.key==='Enter')sendMsgClient()">
+        <button class="msg-send" onclick="sendMsgClient()">
+          <svg width="15" height="15" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TRADUCTION ══ -->
+<div class="view" id="view-traduction">
+  <div class="ph">
+    <div><div class="pt">Traduction</div><div class="ps">Comprenez vos courriers administratifs en quelques secondes</div></div>
+  </div>
+  <div class="tr-layout">
+    <div class="tr-box">
+      <div style="font-size:12px;font-weight:500;color:var(--text-light)">Coller votre courrier ici :</div>
+      <div class="tr-lang-row">
+        <span style="font-size:12px;color:var(--text-light)">Langue :</span>
+        <span class="tr-lb active">🇫🇷 Français</span>
+        <span class="tr-lb">🇬🇧 Anglais</span>
+        <span class="tr-lb">🇸🇦 Arabe</span>
+      </div>
+      <textarea class="tr-ta" placeholder="Collez ici votre courrier de la préfecture, formulaire administratif, ou tout document officiel…">Monsieur,
+
+Nous avons bien reçu votre demande de titre de séjour « vie privée et familiale » déposée le 28 mars 2025.
+
+Nous vous informons que votre dossier est en cours d'instruction. Un rendez-vous vous sera communiqué dans les meilleurs délais pour la remise de votre titre.</textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:11px;color:var(--text-light)">234 caractères</span>
+        <button class="btn-p" style="padding:8px 16px;font-size:12px">🌐 Traduire</button>
+      </div>
+    </div>
+    <div class="tr-box">
+      <div style="font-size:12px;font-weight:500;color:var(--text-light)">Traduction :</div>
+      <div class="tr-lang-row">
+        <span style="font-size:12px;color:var(--text-light)">Vers :</span>
+        <span class="tr-lb">🇫🇷 Français</span>
+        <span class="tr-lb active">🇸🇦 Arabe</span>
+        <span class="tr-lb">🇼🇴 Wolof</span>
+      </div>
+      <textarea class="tr-ta" readonly>عزيزي السيد،
+
+لقد تلقينا طلبك للحصول على تصريح الإقامة بوصفه "حياة خاصة وعائلية" المودع بتاريخ 28 مارس 2025.
+
+نُعلمكم أن ملفكم قيد الدراسة حاليًا. وسيتم إعلامكم في أقرب وقت بموعد للحصول على تصريحكم.</textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:11px;color:var(--green)">✓ Traduit par VisaLex</span>
+        <button class="btn-s" style="padding:7px 13px;font-size:12px">Copier</button>
+      </div>
+    </div>
+  </div>
+  <div style="font-family:'Playfair Display',serif;font-size:15px;color:var(--navy);margin-bottom:14px">Guides disponibles dans votre langue</div>
+  <div class="tr-guides">
+    <div class="tr-guide-card"><div class="tr-guide-ico">📋</div><div class="tr-guide-title">Comprendre le récépissé</div><div class="tr-guide-desc">Ce document vous autorise à rester en France pendant l'instruction.</div></div>
+    <div class="tr-guide-card"><div class="tr-guide-ico">🏛️</div><div class="tr-guide-title">Se préparer pour la préfecture</div><div class="tr-guide-desc">Que faire le jour J, comment vous présenter, que dire à l'agent.</div></div>
+    <div class="tr-guide-card"><div class="tr-guide-ico">📎</div><div class="tr-guide-title">Les pièces justificatives</div><div class="tr-guide-desc">Pourquoi chaque document est demandé et comment l'obtenir.</div></div>
+    <div class="tr-guide-card"><div class="tr-guide-ico">⏰</div><div class="tr-guide-title">Les délais d'instruction</div><div class="tr-guide-desc">Combien de temps la préfecture peut mettre pour vous répondre.</div></div>
+    <div class="tr-guide-card"><div class="tr-guide-ico">❌</div><div class="tr-guide-title">En cas de refus</div><div class="tr-guide-desc">Quels sont vos droits et comment contester une décision.</div></div>
+    <div class="tr-guide-card"><div class="tr-guide-ico">🎉</div><div class="tr-guide-title">Après l'obtention du titre</div><div class="tr-guide-desc">Ce que votre titre de séjour vous permet de faire en France.</div></div>
+  </div>
+</div>
+
+<!-- ══ AIDE & FAQ ══ -->
+<div class="view" id="view-aide">
+  <div class="ph">
+    <div><div class="pt">Aide & FAQ</div><div class="ps">Réponses aux questions fréquentes sur votre démarche</div></div>
+  </div>
+  <div class="faq-layout">
+    <div class="faq-list">
+      <div class="faq-item open" onclick="toggleFaq(this)">
+        <div class="faq-q">Mon récépissé m'autorise-t-il à travailler ? <span class="faq-chevron">▼</span></div>
+        <div class="faq-a">Oui. Le récépissé de demande de titre de séjour mentionne expressément si vous êtes autorisé à travailler. Si la mention « autorise son titulaire à travailler » y figure, vous pouvez exercer une activité professionnelle en France pendant la durée de l'instruction. En l'absence de cette mention, vous devrez attendre la décision de la préfecture.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Que se passe-t-il si la préfecture ne répond pas dans les délais ? <span class="faq-chevron">▼</span></div>
+        <div class="faq-a">Si la préfecture ne répond pas dans le délai légal (4 mois pour un titre de séjour « vie privée et familiale »), le silence gardé vaut décision implicite de rejet. Vous disposez alors de 2 mois pour former un recours pour excès de pouvoir devant le tribunal administratif. Contactez Maître GUILLERY dès que ce délai approche.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Puis-je voyager en dehors de France pendant l'instruction ? <span class="faq-chevron">▼</span></div>
+        <div class="faq-a">Voyager hors de France pendant l'instruction est déconseillé. Votre récépissé n'a pas valeur de visa de retour. Si vous quittez le territoire, vous risquez de ne pas pouvoir revenir et votre dossier pourrait être classé sans suite. Consultez impérativement Maître GUILLERY avant tout déplacement à l'étranger.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Comment obtenir un apostille pour un document étranger ? <span class="faq-chevron">▼</span></div>
+        <div class="faq-a">L'apostille est une certification officielle délivrée par les autorités compétentes du pays d'origine du document. Pour le Sénégal, elle est délivrée par le Ministère des Affaires étrangères à Dakar. Il est conseillé de faire appel à un mandataire sur place ou à l'ambassade du Sénégal à Paris pour faciliter cette démarche.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Que faire si je change d'adresse pendant l'instruction ? <span class="faq-chevron">▼</span></div>
+        <div class="faq-a">Vous devez impérativement informer la préfecture de tout changement d'adresse par lettre recommandée avec accusé de réception. Informez également Maître GUILLERY afin qu'il puisse mettre à jour votre dossier. La convocation pour la remise du titre sera envoyée à l'adresse déclarée.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Mon titre de séjour sera-t-il renouvelable ? <span class="faq-chevron">▼</span></div>
+        <div class="faq-a">Oui. Le titre « vie privée et familiale » est renouvelable. Il devra être renouvelé avant son expiration (en général 2 à 4 mois avant). Vous devrez justifier que les conditions d'attribution sont toujours remplies. Maître GUILLERY vous contactera à l'approche de cette échéance.</div>
+      </div>
+    </div>
+    <div class="faq-side">
+      <div class="contact-card">
+        <div class="contact-av">MG</div>
+        <div class="contact-name">Maître GUILLERY</div>
+        <div class="contact-role">Avocat – Droit des étrangers, Paris</div>
+        <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px">
+          <button class="btn-p" style="width:100%;justify-content:center;font-size:12px" onclick="sv('messages')">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            Envoyer un message
+          </button>
+          <button class="btn-s" style="width:100%;justify-content:center;font-size:12px" onclick="sv('rdv')">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Prendre rendez-vous
+          </button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ct">Numéros utiles</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="font-size:12px;color:var(--navy)"><strong>Préfecture de Paris</strong><br><span style="color:var(--text-light)">01 82 52 40 00</span></div>
+          <div style="height:1px;background:var(--cream-dark)"></div>
+          <div style="font-size:12px;color:var(--navy)"><strong>Télérecours citoyens</strong><br><span style="color:var(--text-light)">Recours en ligne : telerecours.fr</span></div>
+          <div style="height:1px;background:var(--cream-dark)"></div>
+          <div style="font-size:12px;color:var(--navy)"><strong>Défenseur des droits</strong><br><span style="color:var(--text-light)">09 69 39 00 00 (gratuit)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+<!-- ══ CHAT IA ══ -->
+<div class="view" id="view-chat">
+  <div class="ph">
+    <div><div class="pt">Assistant juridique IA</div><div class="ps">Posez vos questions sur le droit des étrangers — réponses simples, en votre langue</div></div>
+    <button class="btn-s"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Nouvelle question</button>
+  </div>
+  <div class="chat-wrap">
+    <div class="chat-hist-panel">
+      <div class="chp-header">
+        <div class="chp-title">Mes questions</div>
+        <button class="chp-new">+ Nouvelle conversation</button>
+      </div>
+      <div class="chp-list">
+        <div class="chi active"><div class="chi-title">Mon récépissé m'autorise-t-il à travailler ?</div><div class="chi-date">Aujourd'hui</div></div>
+        <div class="chi"><div class="chi-title">Puis-je voyager pendant l'instruction ?</div><div class="chi-date">8 avr. 2025</div></div>
+        <div class="chi"><div class="chi-title">Que faire si je change d'adresse ?</div><div class="chi-date">5 avr. 2025</div></div>
+        <div class="chi"><div class="chi-title">Combien de temps dure l'instruction ?</div><div class="chi-date">2 avr. 2025</div></div>
+        <div class="chi"><div class="chi-title">Qu'est-ce qu'une apostille ?</div><div class="chi-date">28 mars 2025</div></div>
+      </div>
+    </div>
+    <div class="chat-main-panel">
+      <div class="cmp-header">
+        <div class="cmp-icon">⚖️</div>
+        <div><div class="cmp-title">VisaLex – Assistant juridique</div><div class="cmp-sub">Spécialisé en droit des étrangers · Réponses claires et accessibles</div></div>
+        <div class="cmp-disclaimer">ℹ️ Ne remplace pas un avocat</div>
+      </div>
+      <div class="cmp-messages" id="chat-client-msgs">
+        <div class="cmsg ai">
+          <div class="cmsg-av ai">VL</div>
+          <div>
+            <div class="cmsg-b">Bonjour Amara 👋<br><br>Je suis votre assistant juridique VisaLex. Je suis là pour vous aider à comprendre vos droits et les démarches liées à votre titre de séjour, en langage simple.<br><br>Posez-moi n'importe quelle question sur votre situation en France. Si votre question est complexe, je vous conseillerai de la poser directement à Maître GUILLERY.</div>
+            <div class="cmsg-time">09h00</div>
+          </div>
+        </div>
+        <div class="cmsg me">
+          <div class="cmsg-av me">AM</div>
+          <div>
+            <div class="cmsg-b">Mon récépissé m'autorise-t-il à travailler en France ?</div>
+            <div class="cmsg-time">09h12</div>
+          </div>
+        </div>
+        <div class="cmsg ai">
+          <div class="cmsg-av ai">VL</div>
+          <div>
+            <div class="cmsg-b">Bonne question ! Cela dépend de ce qui est écrit sur votre récépissé. 📄<br><br><strong>👉 Regardez la mention sur votre document :</strong><br><br>✅ <strong>Si vous lisez :</strong> <em>« autorise son titulaire à travailler »</em><br>→ Vous pouvez travailler normalement en France pendant toute la durée d'instruction.<br><br>❌ <strong>Si cette mention est absente :</strong><br>→ Vous ne pouvez pas encore travailler. Vous devez attendre la décision de la préfecture.<br><br>💡 <em>En cas de doute, montrez votre récépissé à Maître GUILLERY.</em></div>
+            <div class="cmsg-time">09h12</div>
+          </div>
+        </div>
+      </div>
+      <div class="cmp-typing" id="chat-typing">
+        <div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--navy));display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--white);flex-shrink:0;">VL</div>
+        <div class="typing-dots"><span></span><span></span><span></span></div>
+      </div>
+      <div class="cmp-sugs">
+        <div class="csug" onclick="sendChat(this)">Puis-je voyager hors de France ?</div>
+        <div class="csug" onclick="sendChat(this)">Que faire si la préfecture ne répond pas ?</div>
+        <div class="csug" onclick="sendChat(this)">Mon titre est-il renouvelable ?</div>
+        <div class="csug" onclick="sendChat(this)">Qu'est-ce qu'une OQTF ?</div>
+      </div>
+      <div class="cmp-input-row">
+        <input class="cmp-inp" id="chat-client-inp" type="text" placeholder="Posez votre question ici…" onkeydown="if(event.key==='Enter')sendChatMsg()">
+        <button class="cmp-send" onclick="sendChatMsg()">
+          <svg width="15" height="15" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+const allViews=['accueil','dossier','checklist','rdv','messages','traduction','aide','chat'];
+
+function sv(v){
+  allViews.forEach(x=>{
+    document.getElementById('view-'+x).classList.remove('active');
+    const n=document.getElementById('nav-'+x);
+    if(n) n.classList.remove('active');
+  });
+  document.getElementById('view-'+v).classList.add('active');
+  const nv=document.getElementById('nav-'+v);
+  if(nv) nv.classList.add('active');
+}
+
+function toggleFaq(el){
+  el.classList.toggle('open');
+}
+
+function sendMsgClient(){
+  const inp=document.getElementById('msg-inp');
+  const txt=inp.value.trim();
+  if(!txt) return;
+  const bubbles=document.getElementById('msg-bubbles');
+  const now=new Date();
+  const time='Aujourd\'hui · '+now.getHours()+':'+(now.getMinutes()<10?'0':'')+now.getMinutes();
+  bubbles.innerHTML+=`<div class="mb me"><div class="mb-av me">AM</div><div><div class="mb-b">${txt}</div><div class="mb-time">${time}</div></div></div>`;
+  inp.value='';
+  setTimeout(()=>{
+    bubbles.innerHTML+=`<div class="mb cab"><div class="mb-av cab">MG</div><div><div class="mb-b">Bien reçu. Je reviendrai vers vous très rapidement. N'hésitez pas si vous avez d'autres questions.</div><div class="mb-time">${time}</div></div></div>`;
+    bubbles.scrollTop=bubbles.scrollHeight;
+  },900);
+  bubbles.scrollTop=bubbles.scrollHeight;
+}
+
+// ── Chat IA ──
+const chatReplies = {
+  default: [
+    "Bonne question ! En droit des étrangers, il est important de bien lire les mentions figurant sur vos documents officiels. Je vous conseille de vérifier votre récépissé et, en cas de doute, d'en parler directement à Maître GUILLERY qui pourra vous donner une réponse précise adaptée à votre dossier.",
+    "Cette question est fréquente parmi les personnes en cours de procédure. En règle générale, toute décision de la préfecture peut faire l'objet d'un recours. Vous disposez de 2 mois pour contester une décision défavorable devant le tribunal administratif. Maître GUILLERY peut vous accompagner dans cette démarche.",
+    "Je comprends votre préoccupation. Le plus important est de respecter les délais et de fournir toutes les pièces demandées. Si vous avez un doute sur votre situation, n'hésitez pas à envoyer un message à Maître GUILLERY via la rubrique « Mes messages »."
+  ],
+  voyage: "Voyager hors de France pendant l'instruction de votre dossier est fortement déconseillé. ✈️<br><br>⚠️ <strong>Pourquoi ?</strong><br>→ Votre récépissé n'est pas un visa. Il ne vous permet pas de revenir en France si vous quittez le territoire.<br>→ Votre absence pourrait être interprétée comme un abandon de votre demande.<br><br>👉 <strong>Avant tout voyage, consultez Maître GUILLERY</strong> pour évaluer les risques.",
+  oqtf: "L'OQTF signifie <strong>Obligation de Quitter le Territoire Français</strong>. 📋<br><br>C'est une décision administrative prise par la préfecture qui oblige un étranger à quitter la France.<br><br><strong>Que faire si vous recevez une OQTF ?</strong><br>→ ⚡ Agissez vite : vous avez <strong>30 jours</strong> pour former un recours<br>→ Contactez immédiatement Maître GUILLERY<br>→ Un avocat peut obtenir la suspension de cette mesure<br><br>⚠️ <em>Dans votre situation, votre dossier étant en cours, une OQTF est peu probable. Mais si vous en recevez une, contactez le cabinet sans délai.</em>",
+  renouvellement: "Oui, votre titre de séjour « vie privée et familiale » est renouvelable ! 🔄<br><br><strong>Quand faire la demande ?</strong><br>→ Déposez votre dossier de renouvellement <strong>2 à 4 mois avant l'expiration</strong> de votre titre<br>→ Ne déposez pas trop tôt ni trop tard<br><br><strong>Que faudra-t-il justifier ?</strong><br>→ Que vous résidez toujours régulièrement en France<br>→ Que les conditions qui ont permis votre première admission sont toujours réunies<br><br>💡 <em>Maître GUILLERY vous contactera à l'approche de cette échéance pour vous préparer.</em>",
+  prefecture: "Si la préfecture ne répond pas dans le délai légal, cela s'appelle une <strong>décision implicite de rejet</strong>. ⏰<br><br><strong>Pour votre type de dossier (vie privée et familiale) :</strong><br>→ Le délai légal est de <strong>4 mois</strong> à compter de la date de dépôt<br>→ Au-delà, le silence vaut rejet<br><br><strong>Que faire ?</strong><br>→ Vous disposez de <strong>2 mois</strong> pour contester ce refus implicite devant le tribunal administratif<br>→ Informez Maître GUILLERY dès que ce délai approche<br><br>⚠️ <em>Votre dossier a été déposé le 28 mars. Le délai de 4 mois expire fin juillet 2025.</em>"
+};
+
+let chatReplyIdx = 0;
+
+function getReply(txt) {
+  const t = txt.toLowerCase();
+  if (t.includes('voyage') || t.includes('voyager') || t.includes('étranger') || t.includes('quitter')) return chatReplies.voyage;
+  if (t.includes('oqtf') || t.includes('obligation')) return chatReplies.oqtf;
+  if (t.includes('renouvell') || t.includes('renouvelable')) return chatReplies.renouvellement;
+  if (t.includes('répond') || t.includes('silence') || t.includes('délai') || t.includes('préfecture ne')) return chatReplies.prefecture;
+  return chatReplies.default[chatReplyIdx++ % chatReplies.default.length];
+}
+
+function sendChatMsg() {
+  const inp = document.getElementById('chat-client-inp');
+  const txt = inp.value.trim();
+  if (!txt) return;
+  const msgs = document.getElementById('chat-client-msgs');
+  const typing = document.getElementById('chat-typing');
+  const now = new Date();
+  const time = now.getHours() + 'h' + (now.getMinutes() < 10 ? '0' : '') + now.getMinutes();
+  msgs.innerHTML += `<div class="cmsg me"><div class="cmsg-av me">AM</div><div><div class="cmsg-b">${txt}</div><div class="cmsg-time">${time}</div></div></div>`;
+  inp.value = '';
+  msgs.scrollTop = msgs.scrollHeight;
+  typing.classList.add('show');
+  const reply = getReply(txt);
+  setTimeout(() => {
+    typing.classList.remove('show');
+    msgs.innerHTML += `<div class="cmsg ai"><div class="cmsg-av ai">VL</div><div><div class="cmsg-b">${reply}</div><div class="cmsg-time">${time}</div></div></div>`;
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 1200);
+}
+
+function sendChat(el) {
+  document.getElementById('chat-client-inp').value = el.textContent;
+  sendChatMsg();
+}
+
+// init
+sv('accueil');
+</script>
+</body>
+</html>
+ENDOFFILE
